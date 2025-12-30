@@ -19,7 +19,7 @@ Le rapport à remettre pour l'exercice que vous aurez choisi doit être rédigé
 # Troubleshooting DNS
 Auteur : Lelievre Léo HE202480  
 Date : 26/11/2025  
-Usage des IAGs : Non
+Usage des IAGs : Non  
 situation 1
 
 ## 1. Bug Report
