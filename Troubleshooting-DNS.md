@@ -20,6 +20,7 @@ Le rapport à remettre pour l'exercice que vous aurez choisi doit être rédigé
 Auteur : Lelievre Léo HE202480  
 Date : 26/11/2025  
 Usage des IAGs : Non
+situation 1
 
 ## 1. Bug Report
 le directeur se plaint de problèmes de connexion Internet ou d'accès aux services de l'entreprise
