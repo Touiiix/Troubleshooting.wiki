@@ -36,10 +36,11 @@ _L'entreprise Woodytoys vous contacte car son serveur web semble capricieux depu
 **Description :**
 Le bug se produit sur la simulation GNS3 fournie.  
 Il faut :  
-* Démarrer les serveurs
-* Pour le serveur DHCP se rendre dans le répertoire etc/dhcp et entrer la commande dhcpd -d
-* Pour le résolveur DNS se rendre dans le répertoire etc/bind et entrer la commande named -g
+* Démarrer les serveurs  
+* Pour le serveur DHCP se rendre dans le répertoire etc/dhcp et entrer la commande dhcpd -d  
+* Pour le résolveur DNS se rendre dans le répertoire etc/bind et entrer la commande named -g  
 * Pour le SOA se rendre dans le répertoire de base (root@soa) entrer la commande named  
+* Pour le serveur web il faut entrer la commande apache2ctl start  
 
 Lors de la commande links vers www.woodytoys.lab on tombe bien sur la page principale.  
 <img width="825" height="579" alt="image" src="https://github.com/user-attachments/assets/93fc4a9e-09ba-4c3f-9011-8225a1187196" />
@@ -54,7 +55,7 @@ Voici le schéma repreprésentant la structure réseau analysée :
 <img width="841" height="687" alt="image" src="https://github.com/user-attachments/assets/f1243c7b-813d-47cf-a9db-dce94c15f6ac" />
 
 ## 2. Collecte des symptômes
-* ping
+* ping  
   - Lorsqu'on ping vers une adresse ip publique comme 1.1.1.1 on reçoit les paquets en retour sur les 2 machines direction et atelier. J'en déduis que le serveur DHCP a fait son travail et m'a bien donné une adresse ip fonctionnelle.
   - Lorsqu'on ping vers un nom de domaine comme www.google.com on recois bien les ping en retour.
 <img width="819" height="592" alt="image" src="https://github.com/user-attachments/assets/93c677f8-b6f6-4aee-9fe7-6420e44d5588" />  
@@ -62,14 +63,14 @@ Voici le schéma repreprésentant la structure réseau analysée :
   - lorsqu'on regarde sur wireshark on voit un probleme dans la requete HTTP on a le SYN, SYN ACK mais le ACK ne se lance jamais.  
 <img width="1602" height="635" alt="image" src="https://github.com/user-attachments/assets/d9bc572a-371e-4bdc-800d-2cd03b334451" />
 
-* netstat
-  - Lors de la commande netstat -nltp on vois que le serveur écoute sur le port 80 et 8000.
+* netstat  
+  - Lors de la commande netstat -nltp sur le serveur web on vois que le serveur écoute sur le port 80 et 8000.
 
 **Liste des outils :**
-* ping
-* Wireshark
-* netstat
-* links
+* ping : sert a vérifier si une ip est joignable depuis notre machine
+* Wireshark : analyse le trafic réseau  
+* netstat : permet de voir l'état des réseaux et des ports sur la machine  
+* links : est comme un navigateur web mais sans interface graphique  
 
 ## 3. Identification et description du problème
 * Le serveur DHCP est bien fonctionnel car les ping avec des ip fonctionnent correctement.
